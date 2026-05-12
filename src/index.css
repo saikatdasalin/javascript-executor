@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: #f5f7fb;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-muted: #e8edf5;
+  --color-muted-foreground: #475569;
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #0f766e;
+  --color-accent: #ea580c;
+}
+
+.dark {
+  --color-background: #030712;
+  --color-foreground: #e2e8f0;
+  --color-card: #111827;
+  --color-card-foreground: #e2e8f0;
+  --color-muted: #1f2937;
+  --color-muted-foreground: #94a3b8;
+  --color-primary: #60a5fa;
+  --color-primary-foreground: #0b1120;
+  --color-secondary: #2dd4bf;
+  --color-accent: #fb923c;
+}
+
+body {
+  @apply bg-background text-foreground antialiased transition-colors duration-300;
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+  background-image:
+    radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--color-primary) 14%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--color-secondary) 12%, transparent) 0%, transparent 38%);
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-400/70 dark:bg-slate-600/70 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500 dark:bg-slate-500;
+}
+
+/* Glassmorphism */
+.glass {
+  @apply backdrop-blur-md bg-white/88 dark:bg-slate-900/75 border border-slate-200/85 dark:border-slate-700/75;
+}
+
+.glass-light {
+  @apply backdrop-blur-sm bg-white/75 dark:bg-slate-900/55 border border-slate-200/70 dark:border-slate-700/70;
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+/* Gradient animations */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-animate {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
